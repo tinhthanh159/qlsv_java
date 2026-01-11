@@ -1,0 +1,230 @@
+/* Global Styles */
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap");
+
+:root {
+  --primary-color: #4361ee;
+  --secondary-color: #3f37c9;
+  --success-color: #4cc9f0;
+  --danger-color: #f72585;
+  --warning-color: #f8961e;
+  --dark-bg: #1e1e2d;
+  --sidebar-bg: #151521;
+  --card-bg: #ffffff;
+  --text-color: #2b2b2b;
+  --text-muted: #6c757d;
+  --border-radius: 12px;
+  --box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+  --transition: all 0.3s ease;
+}
+
+body {
+  font-family: "Outfit", sans-serif;
+  background-color: #f4f7fe;
+  color: var(--text-color);
+  overflow-x: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+  min-height: 100vh;
+  background-color: var(--sidebar-bg);
+  color: #a6a6b7;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+  transition: var(--transition);
+  z-index: 1000;
+}
+
+.sidebar h4 {
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 20px 0;
+}
+
+.sidebar a {
+  color: #a6a6b7;
+  text-decoration: none;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  border-left: 3px solid transparent;
+  transition: var(--transition);
+  font-weight: 500;
+  border-radius: 0 30px 30px 0;
+  margin: 5px 15px 5px 0;
+}
+
+.sidebar a:hover {
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.sidebar a.active-link {
+  background: linear-gradient(
+    90deg,
+    rgba(67, 97, 238, 0.2) 0%,
+    rgba(67, 97, 238, 0.05) 100%
+  );
+  color: #4361ee;
+  border-left-color: #4361ee;
+}
+
+.sidebar i {
+  width: 24px;
+  text-align: center;
+  margin-right: 12px;
+}
+
+/* Cards */
+.card {
+  border: none;
+  border-radius: var(--border-radius);
+  background-color: var(--card-bg);
+  box-shadow: var(--box-shadow);
+  transition: var(--transition);
+  margin-bottom: 24px;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+  background-color: transparent;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 1.5rem;
+  font-weight: 600;
+}
+
+.card-title {
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+/* Dashboard Stats Cards */
+.card.bg-gradient-primary {
+  background: linear-gradient(135deg, #4361ee 0%, #3f37c9 100%) !important;
+  color: white;
+}
+
+.card.bg-gradient-success {
+  background: linear-gradient(135deg, #4cc9f0 0%, #4895ef 100%) !important;
+  color: white;
+}
+
+.card.bg-gradient-warning {
+  background: linear-gradient(135deg, #f8961e 0%, #f9c74f 100%) !important;
+  color: white;
+}
+
+.card.bg-gradient-info {
+  background: linear-gradient(135deg, #90e0ef 0%, #00b4d8 100%) !important;
+  color: white;
+}
+
+.card .card-title,
+.card .stat-value,
+.card i,
+.card p,
+.card h5,
+.card h2 {
+  color: inherit; /* Allow text color to override */
+}
+.card.text-white .card-title,
+.card.text-white .stat-value {
+  color: white !important;
+}
+
+/* Buttons */
+.btn {
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+  background-color: var(--secondary-color);
+  border-color: var(--secondary-color);
+}
+
+/* Utils for Hover/Transitions */
+.transition-hover {
+    transition: all 0.2s ease-in-out;
+}
+.transition-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1) !important;
+}
+.text-decoration-none {
+    text-decoration: none !important;
+}
+.hover-opacity-100:hover {
+    opacity: 1 !important;
+}
+
+/* Table */
+.table {
+  margin-bottom: 0;
+  vertical-align: middle;
+}
+.table thead th {
+  background-color: #f8f9fa;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  border-bottom: 2px solid #e9ecef;
+}
+
+/* Utilities */
+.text-gradient {
+  background: linear-gradient(
+    45deg,
+    var(--primary-color),
+    var(--success-color)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.opacity-50 {
+  opacity: 0.5;
+}
+.opacity-75 {
+  opacity: 0.75;
+}
+.opacity-10 {
+  opacity: 0.1;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
